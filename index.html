@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مطعم فاخر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="toast" class="toast"></div>
+
+    <section id="login-page" class="login-wrapper active-page">
+      <button
+        class="theme-btn floating-theme"
+        onclick="toggleTheme()"
+        aria-label="تبديل الوضع"
+      >
+        🌙
+      </button>
+      <div class="login-card">
+        <div class="brand-logo">👑</div>
+        <h1>مطعم فاخر</h1>
+        <p class="subtitle">سجّل دخولك للاستمتاع بتجربة طعام راقية</p>
+
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="input-group">
+            <label for="email">البريد الإلكتروني</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="example@email.com"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <label for="password">كلمة المرور</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+          <button type="submit" class="btn-gold full-width">
+            تسجيل الدخول
+          </button>
+        </form>
+
+        <div class="divider"><span>أو</span></div>
+
+        <button
+          type="button"
+          class="btn-google full-width"
+          onclick="loginWithGoogle()"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20">
+            <path
+              fill="#4285F4"
+              d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
+            />
+            <path
+              fill="#34A853"
+              d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"
+            />
+            <path
+              fill="#EA4335"
+              d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
+            />
+          </svg>
+          تسجيل الدخول بحساب جوجل
+        </button>
+      </div>
+    </section>
+
+    <div id="main-app" class="app-wrapper">
+      <header class="navbar">
+        <div class="nav-brand">
+          <span class="logo-icon">👑</span>
+          <span>مطعم فاخر</span>
+        </div>
+        <nav class="nav-links">
+          <button
+            class="nav-btn active"
+            data-target="home-section"
+            onclick="switchSection('home-section', this)"
+          >
+            الرئيسية
+          </button>
+          <button
+            class="nav-btn"
+            data-target="profile-section"
+            onclick="switchSection('profile-section', this)"
+          >
+            الملف الشخصي
+          </button>
+          <button
+            class="nav-btn"
+            data-target="contact-section"
+            onclick="switchSection('contact-section', this)"
+          >
+            التواصل مع المشرفين
+          </button>
+        </nav>
+        <div class="nav-actions">
+          <div class="header-user" onclick="switchSection('profile-section')">
+            <img
+              id="header-avatar"
+              src="https://ui-avatars.com/api/?name=User&background=d4af37&color=000"
+              alt="صورة المستخدم"
+            />
+            <span id="header-name">حسابي</span>
+          </div>
+          <button
+            class="theme-btn"
+            onclick="toggleTheme()"
+            aria-label="تبديل الوضع"
+          >
+            🌙
+          </button>
+          <button class="btn-outline" onclick="logout()">خروج</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="home-section" class="app-section active-section">
+          <div class="hero">
+            <div class="hero-image-box">
+              <img src="image/restaurant.png" alt="مطعم فاخر" />
+            </div>
+            <div class="hero-content">
+              <span class="badge">تجربة استثنائية</span>
+              <h2>مطعم فاخر</h2>
+              <p>
+                أشهى المأكولات العالمية والمحلية محضرة بأعلى معايير الجودة وفي
+                أجواء ذهبية ساحرة.
+              </p>
+              <a href="#menu-section" class="btn-gold">تصفح قائمة الطعام</a>
+            </div>
+          </div>
+
+          <section id="menu-section" class="menu-container">
+            <div class="section-title">
+              <h3>قسم الأكل</h3>
+              <div class="gold-line"></div>
+            </div>
+
+            <div class="menu-grid">
+              <article class="food-card">
+                <div class="food-img">
+                  <img src="image/chicken-burger.png" alt="برجر دجاج" />
+                </div>
+                <div class="food-body">
+                  <h4>برجر دجاج</h4>
+                  <button
+                    class="btn-outline full-width"
+                    onclick="toggleDetails('details-1')"
+                  >
+                    التفاصيل
+                  </button>
+                  <div id="details-1" class="price-box">
+                    <div class="price-value">السعر: <span>300 جنيه</span></div>
+                    <button
+                      class="btn-gold full-width"
+                      onclick="buyItem('برجر دجاج')"
+                    >
+                      شراء
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="food-card">
+                <div class="food-img">
+                  <img src="image/beef-burger.png" alt="برجر لحمه" />
+                </div>
+                <div class="food-body">
+                  <h4>برجر لحمه</h4>
+                  <button
+                    class="btn-outline full-width"
+                    onclick="toggleDetails('details-2')"
+                  >
+                    التفاصيل
+                  </button>
+                  <div id="details-2" class="price-box">
+                    <div class="price-value">السعر: <span>400 جنيه</span></div>
+                    <button
+                      class="btn-gold full-width"
+                      onclick="buyItem('برجر لحمه')"
+                    >
+                      شراء
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="food-card">
+                <div class="food-img">
+                  <img src="image/chicken-pizza.png" alt="بيتزا دجاج" />
+                </div>
+                <div class="food-body">
+                  <h4>بيتزا دجاج</h4>
+                  <button
+                    class="btn-outline full-width"
+                    onclick="toggleDetails('details-3')"
+                  >
+                    التفاصيل
+                  </button>
+                  <div id="details-3" class="price-box">
+                    <div class="price-value">السعر: <span>350 جنيه</span></div>
+                    <button
+                      class="btn-gold full-width"
+                      onclick="buyItem('بيتزا دجاج')"
+                    >
+                      شراء
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="food-card">
+                <div class="food-img">
+                  <img src="image/sushi.png" alt="سوشي فاخر" />
+                </div>
+                <div class="food-body">
+                  <h4>سوشي فاخر</h4>
+                  <button
+                    class="btn-outline full-width"
+                    onclick="toggleDetails('details-4')"
+                  >
+                    التفاصيل
+                  </button>
+                  <div id="details-4" class="price-box">
+                    <div class="price-value">السعر: <span>450 جنيه</span></div>
+                    <button
+                      class="btn-gold full-width"
+                      onclick="buyItem('سوشي فاخر')"
+                    >
+                      شراء
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section id="profile-section" class="app-section">
+          <div class="card-panel">
+            <h3>الملف الشخصي</h3>
+            <div class="avatar-editor">
+              <img
+                id="profile-preview"
+                src="https://ui-avatars.com/api/?name=User&background=d4af37&color=000&size=200"
+                alt="الصورة الشخصية"
+              />
+              <label for="image-upload" class="btn-outline"
+                >اختر صورة من المعرض</label
+              >
+              <input type="file" id="image-upload" accept="image/*" hidden />
+            </div>
+
+            <form id="profile-form" onsubmit="saveProfile(event)">
+              <div class="input-group">
+                <label for="profile-name">الاسم الكامل</label>
+                <input type="text" id="profile-name" placeholder="أدخل اسمك" />
+              </div>
+              <div class="input-group">
+                <label for="profile-location">اللوكيشن (العنوان)</label>
+                <div class="location-row">
+                  <input
+                    type="text"
+                    id="profile-location"
+                    placeholder="مثال: القاهرة - مدينة نصر"
+                  />
+                  <button
+                    type="button"
+                    class="btn-outline"
+                    onclick="detectLocation()"
+                  >
+                    تحديد تلقائي
+                  </button>
+                </div>
+              </div>
+              <button type="submit" class="btn-gold full-width">
+                حفظ التغييرات
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <section id="contact-section" class="app-section">
+          <div class="card-panel contact-panel">
+            <div class="contact-icon">💬</div>
+            <h3>التواصل مع المشرفين</h3>
+            <p>
+              فريق خدمة العملاء والمشرفين متواجد للرد على جميع استفساراتك
+              وطلباتك على مدار الساعة.
+            </p>
+            <a
+              href="https://wa.me/201000000000"
+              target="_blank"
+              class="btn-whatsapp"
+            >
+              الانتقال لمحادثة الأدمن على واتساب
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="crop-modal" class="modal">
+      <div class="modal-content">
+        <h3>قص الصورة الشخصية</h3>
+        <div class="crop-container">
+          <img id="crop-image" src="" alt="للـقص" />
+        </div>
+        <div class="crop-tools">
+          <button type="button" class="btn-outline" onclick="rotateCrop(-90)">
+            تدوير يسار
+          </button>
+          <button type="button" class="btn-outline" onclick="rotateCrop(90)">
+            تدوير يمين
+          </button>
+          <button type="button" class="btn-outline" onclick="zoomCrop(0.1)">
+            تكبير +
+          </button>
+          <button type="button" class="btn-outline" onclick="zoomCrop(-0.1)">
+            تصغير -
+          </button>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-gold" onclick="applyCrop()">
+            اعتماد القص
+          </button>
+          <button type="button" class="btn-outline" onclick="closeCropModal()">
+            إلغاء
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
